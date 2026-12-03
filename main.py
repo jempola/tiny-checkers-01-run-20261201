@@ -1,3 +1,9 @@
+# tiny-checkers: 8x8 English draughts engine (Python 3.13 stdlib only).
+# Iterative-deepening alpha-beta negamax under a FIXED node budget
+# (35700 - 1050 * pieces, never a clock, so replays are deterministic),
+# with a transposition table, killer moves, and capture-only quiescence
+# (qdepth -12, depth cap 15). Eval: man 100 / king 175 + piece-square.
+# Plays the house ladder over MAKEFUN_ENV_URL (POST /game, /move).
 import json,os,sys,http.client
 U=os.environ.get("MAKEFUN_ENV_URL") or sys.exit(1)
 h=U.split(":");C=http.client.HTTPConnection(h[1][2:],int(h[2]))
